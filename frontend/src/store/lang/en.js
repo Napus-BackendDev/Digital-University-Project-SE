@@ -143,6 +143,7 @@ const en = {
     },
 
     common: {
+        back: "Back",
         refresh: "Refresh",
         error: "Error",
         success: "Success",

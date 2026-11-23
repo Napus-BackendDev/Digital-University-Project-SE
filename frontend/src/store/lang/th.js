@@ -143,6 +143,7 @@ const th = {
     },
 
     common: {
+        back: "ย้อนกลับ",
         refresh: "รีเฟรช",
         error: "เกิดข้อผิดพลาด",
         success: "ดำเนินการสำเร็จ",

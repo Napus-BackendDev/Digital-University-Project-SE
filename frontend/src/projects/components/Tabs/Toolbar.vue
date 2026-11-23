@@ -4,24 +4,24 @@
             <CCardBody class="p-3 p-md-4 d-flex flex-column h-100">
                 <!-- Navigation Buttons -->
                 <div class="d-flex justify-content-between mb-3 mb-md-4 align-items-center">
-                    <ButtonBack />
                     <ButtonPreview />
                 </div>
 
                 <!-- Tab Selectors -->
                 <div class="tab-buttons mb-3 mb-md-4">
-                    <label class="small text-uppercase font-weight-bold text-muted mb-2 d-none d-md-block">{{ $t('toolbar.mainNav') }}</label>
+                    <label class="small text-uppercase font-weight-bold text-muted mb-2 d-none d-md-block">{{
+                        $t('toolbar.mainNav') }}</label>
                     <div class="tab-buttons-grid">
                         <CButton v-if="!readOnly" class="w-100 mb-md-2 text-md-left nav-btn" color="primary"
                             :variant="activeTab === 'question' ? null : 'ghost'"
                             @click="$emit('update:activeTab', 'question')">
-                            <CIcon name="cil-description" class="mr-1 mr-md-2" /> <span>{{ $t('toolbar.questions') }}</span>
+                            <CIcon name="cil-description" class="mr-1 mr-md-2" /> <span>{{ $t('toolbar.questions')
+                                }}</span>
                         </CButton>
                         <CButton class="w-100 mb-md-2 text-md-left nav-btn nav-btn-responses" color="primary"
-                            variant="ghost"
-                            data-test="toolbar-responses-btn"
-                            @click="navigateToReport">
-                            <CIcon name="cil-chart-pie" class="mr-1 mr-md-2" /> <span>{{ $t('toolbar.responses') }}</span>
+                            variant="ghost" data-test="toolbar-responses-btn" @click="navigateToReport">
+                            <CIcon name="cil-chart-pie" class="mr-1 mr-md-2" /> <span>{{ $t('toolbar.responses')
+                                }}</span>
                         </CButton>
                         <CButton v-if="!readOnly" class="w-100 mb-md-2 text-md-left nav-btn" color="primary"
                             :variant="activeTab === 'setting' ? null : 'ghost'"
@@ -33,18 +33,21 @@
 
                 <!-- Sharing Section (New) -->
                 <div class="mb-3 mb-md-4" v-if="!readOnly && activeTab === 'setting'">
-                    <label class="small text-uppercase font-weight-bold text-muted mb-2 d-block">{{ $t('toolbar.sharing') }}</label>
+                    <label class="small text-uppercase font-weight-bold text-muted mb-2 d-block">{{
+                        $t('toolbar.sharing') }}</label>
                     <div class="toolbar-palette-row">
-                        <CButton variant="ghost" color="dark" class="w-100 mb-md-1 text-left type-btn d-flex align-items-center"
-                            :class="{ 'type-btn-copied': copied }"
-                            @click="copyLink">
+                        <CButton variant="ghost" color="dark"
+                            class="w-100 mb-md-1 text-left type-btn d-flex align-items-center"
+                            :class="{ 'type-btn-copied': copied }" @click="copyLink">
                             <div class="icon-circle mr-2 mr-md-3">
                                 <CIcon :name="copied ? 'cil-check' : 'cil-link'" size="sm" />
                             </div>
-                            <span class="font-weight-medium">{{ copied ? $t('toolbar.copied') : $t('toolbar.copyLink') }}</span>
-                        </CButton>  
+                            <span class="font-weight-medium">{{ copied ? $t('toolbar.copied') : $t('toolbar.copyLink')
+                                }}</span>
+                        </CButton>
 
-                        <CButton variant="ghost" color="dark" class="w-100 mb-md-1 text-left type-btn d-flex align-items-center"
+                        <CButton variant="ghost" color="dark"
+                            class="w-100 mb-md-1 text-left type-btn d-flex align-items-center"
                             @click="showQRModal = true">
                             <div class="icon-circle mr-2 mr-md-3">
                                 <CIcon name="cil-qr-code" size="sm" />
@@ -62,64 +65,45 @@
                             {{ $t('toolbar.formLanguages') }}
                         </label>
                         <div class="d-flex flex-md-column toolbar-palette-row">
-                            <div
-                                v-for="lang in normalizedActiveLanguages"
-                                :key="lang"
-                                class="toolbar-lang-row w-100 mb-md-1 d-flex align-items-center justify-content-between"
-                            >
+                            <div v-for="lang in normalizedActiveLanguages" :key="lang"
+                                class="toolbar-lang-row w-100 mb-md-1 d-flex align-items-center justify-content-between">
                                 <div class="d-flex align-items-center min-width-0">
                                     <div class="icon-circle mr-2 mr-md-3 font-weight-bold toolbar-lang-code-box">
                                         {{ lang.toUpperCase() }}
                                     </div>
-                                    <span class="font-weight-medium toolbar-lang-label">{{ formatLanguageName(lang) }}</span>
+                                    <span class="font-weight-medium toolbar-lang-label">{{ formatLanguageName(lang)
+                                        }}</span>
                                 </div>
-                                <button
-                                    v-if="normalizedActiveLanguages.length > 1"
-                                    type="button"
+                                <button v-if="normalizedActiveLanguages.length > 1" type="button"
                                     class="toolbar-lang-remove-btn ml-2 flex-shrink-0"
                                     :aria-label="`${$t('builder.remove')} ${lang.toUpperCase()}`"
-                                    @click="$emit('remove-language', lang)"
-                                >
+                                    @click="$emit('remove-language', lang)">
                                     &times;
                                 </button>
                             </div>
                             <CDropdown color="light" class="w-100 toolbar-add-lang-dropdown">
                                 <template #toggler>
-                                    <CButton
-                                        variant="ghost"
-                                        color="dark"
-                                        class="w-100 mb-md-1 text-left lang-add-btn d-flex align-items-center"
-                                    >
+                                    <CButton variant="ghost" color="dark"
+                                        class="w-100 mb-md-1 text-left lang-add-btn d-flex align-items-center">
                                         <div class="icon-circle mr-2 mr-md-3">
                                             <CIcon name="cil-globe-alt" size="sm" />
                                         </div>
                                         <span class="font-weight-medium">+ {{ $t('toolbar.addLanguage') }}</span>
                                     </CButton>
                                 </template>
-                                <CDropdownItem
-                                    v-for="opt in availableCommonLanguages"
-                                    :key="opt.value"
-                                    @click="selectPresetLanguage(opt.value)"
-                                >
+                                <CDropdownItem v-for="opt in availableCommonLanguages" :key="opt.value"
+                                    @click="selectPresetLanguage(opt.value)">
                                     {{ opt.label }} ({{ opt.value.toUpperCase() }})
                                 </CDropdownItem>
                                 <CDropdownDivider v-if="availableCommonLanguages.length > 0" />
                                 <div class="px-3 py-2" @click.stop>
                                     <div class="d-flex align-items-center" style="gap: 6px;">
-                                        <input
-                                            v-model.trim="customLangInput"
-                                            type="text"
-                                            maxlength="5"
+                                        <input v-model.trim="customLangInput" type="text" maxlength="5"
                                             class="form-control form-control-sm text-uppercase"
                                             :placeholder="$t('toolbar.customLanguagePlaceholder')"
-                                            @keydown.enter.prevent="submitCustomLanguage"
-                                        />
-                                        <CButton
-                                            size="sm"
-                                            color="primary"
-                                            :disabled="!canAddCustomLanguage"
-                                            @click="submitCustomLanguage"
-                                        >
+                                            @keydown.enter.prevent="submitCustomLanguage" />
+                                        <CButton size="sm" color="primary" :disabled="!canAddCustomLanguage"
+                                            @click="submitCustomLanguage">
                                             {{ $t('builder.add') }}
                                         </CButton>
                                     </div>
@@ -134,8 +118,8 @@
                         </label>
                         <div class="d-flex flex-md-column toolbar-palette-row">
                             <CButton v-for="type in paletteQuestionTypes" :key="type._id"
-                                v-if="!isNonInputQuestionType(type.type)" variant="ghost"
-                                color="dark" class="w-100 mb-md-1 text-left type-btn d-flex align-items-center"
+                                v-if="!isNonInputQuestionType(type.type)" variant="ghost" color="dark"
+                                class="w-100 mb-md-1 text-left type-btn d-flex align-items-center"
                                 @click="$emit('add-question', type._id)">
                                 <div class="icon-circle mr-2 mr-md-3">
                                     <CIcon :name="getIconForType(type.type)" size="sm" />
@@ -204,7 +188,8 @@
                             <div class="share-meta-item" data-test="share-meta-audience">
                                 <span class="share-meta-label">{{ $t('toolbar.qr.audienceLabel') }}</span>
                                 <div class="d-flex align-items-center mt-1">
-                                    <span class="share-audience-pill" :class="shareAccessSummary.badgeClass" :title="shareAccessSummary.tooltip">
+                                    <span class="share-audience-pill" :class="shareAccessSummary.badgeClass"
+                                        :title="shareAccessSummary.tooltip">
                                         <CIcon :name="shareAccessSummary.icon" size="sm" class="mr-2 flex-shrink-0" />
                                         <span>{{ shareAccessSummary.label }}</span>
                                     </span>
@@ -241,33 +226,24 @@
                             <qr-code v-if="showQRModal" :text="formUrl" :size="248" level="H" render-as="canvas" />
                         </div>
 
-                        <CButton
-                            color="primary"
-                            block
+                        <CButton color="primary" block
                             class="w-100 mb-2 font-weight-bold share-copy-btn d-flex align-items-center justify-content-center"
-                            :class="{ 'share-copy-btn--copied': copied }"
-                            data-test="share-copy-link-btn"
-                            @click="copyLink"
-                        >
+                            :class="{ 'share-copy-btn--copied': copied }" data-test="share-copy-link-btn"
+                            @click="copyLink">
                             <CIcon :name="copied ? 'cil-check' : 'cil-link'" size="sm" class="mr-2" />
                             <span>{{ copied ? $t('toolbar.copied') : $t('toolbar.copyLink') }}</span>
                         </CButton>
 
-                        <input
-                            type="text"
-                            readonly
-                            class="form-control form-control-sm share-link-readonly"
-                            :value="formUrl"
-                            :aria-label="$t('toolbar.qr.linkLabel')"
-                            data-test="share-link-readonly"
-                            @focus="$event.target.select()"
-                        />
+                        <input type="text" readonly class="form-control form-control-sm share-link-readonly"
+                            :value="formUrl" :aria-label="$t('toolbar.qr.linkLabel')" data-test="share-link-readonly"
+                            @focus="$event.target.select()" />
                     </div>
                 </div>
             </div>
             <template #footer>
                 <div class="w-100 d-flex justify-content-center border-top-0 pt-0 pb-2">
-                    <CButton color="primary" variant="outline" shape="pill" class="px-5 font-weight-bold btn-done shadow-sm" @click="showQRModal = false">
+                    <CButton color="primary" variant="outline" shape="pill"
+                        class="px-5 font-weight-bold btn-done shadow-sm" @click="showQRModal = false">
                         {{ $t('toolbar.qr.done') }}
                     </CButton>
                 </div>
@@ -424,7 +400,7 @@ export default {
             this.$emit('navigate-report', routeTarget);
             this.$emit('navigate-responses', routeTarget);
             if (formId && this.$router) {
-                Promise.resolve(this.$router.push(routeTarget)).catch(() => {});
+                Promise.resolve(this.$router.push(routeTarget)).catch(() => { });
             }
         },
         isNonInputQuestionType,

@@ -1,5 +1,13 @@
 <template>
     <div class="flex-grow-1" :data-editor-ready="canRenderEditor ? 'true' : 'false'">
+        <!-- Back button -->
+        <div class="mb-3">
+            <button type="button" class="back-link-btn" @click="goBack">
+                <CIcon name="cil-arrow-left" size="sm" class="mr-2" />
+                {{ $t('common.back') }}
+            </button>
+        </div>
+
         <Header :title="headerTitle" :description="headerDescription" :isSaving="isSaving" :isSaved="isSaved">
             <template v-if="canTogglePublish" #actions>
                 <div class="d-flex flex-column align-items-end hero-publish-wrapper">
@@ -174,6 +182,13 @@ export default {
         }
     },
     methods: {
+        goBack() {
+            if (window.history.length > 1) {
+                this.$router.back();
+            } else {
+                this.$router.push({ name: 'ManageForms' });
+            }
+        },
         async onInit() {
             this.accessChecked = false;
             // Check if we have duplicated data from the buffer
@@ -460,6 +475,26 @@ export default {
 </script>
 
 <style lang="scss">
+.back-link-btn {
+    display: inline-flex;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 7px 14px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.back-link-btn:hover {
+    border-color: #8c1515;
+    color: #8c1515;
+    background: #fffafa;
+}
+
 .form-title-input input,
 .form-title-input textarea {
     font-size: 1.75rem !important;

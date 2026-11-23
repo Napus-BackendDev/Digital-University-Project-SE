@@ -1,8 +1,14 @@
 <template>
     <div class="flex-grow-1">
 
-        <div v-if="isPublicForm" class="public-lang-header d-flex justify-content-end align-items-center py-2 px-3 mx-auto">
-            <div class="public-lang-toggle btn-group shadow-sm" role="group" aria-label="Language switcher" style="border-radius: 20px; overflow: hidden;">
+        <div v-if="isPublicForm"
+            class="public-lang-header d-flex justify-content-between align-items-center py-2 px-3 mx-auto">
+            <button type="button" class="back-link-btn" @click="goBack">
+                <CIcon name="cil-arrow-left" size="sm" class="mr-2" />
+                {{ $t('common.back') || (currentLocale === 'en' ? 'Back' : 'ย้อนกลับ') }}
+            </button>
+            <div class="public-lang-toggle btn-group shadow-sm" role="group" aria-label="Language switcher"
+                style="border-radius: 20px; overflow: hidden;">
                 <button type="button" class="btn btn-sm"
                     :class="currentLocale === 'th' ? 'btn-primary font-weight-bold active' : 'btn-light'"
                     @click="setLanguage('th')">
@@ -27,8 +33,9 @@
                 <CCardBody>
                     <CIcon name="cil-warning" size="3xl" class="text-danger mb-3" style="width: 56px; height: 56px;" />
                     <p class="text-danger font-weight-bold mb-3">{{ error }}</p>
-                    <CButton v-if="errorCanSwitchAccount" color="outline-primary" style="border-radius: 10px; font-weight: 600;"
-                        data-test="switch-account-btn" @click="switchGoogleAccount">
+                    <CButton v-if="errorCanSwitchAccount" color="outline-primary"
+                        style="border-radius: 10px; font-weight: 600;" data-test="switch-account-btn"
+                        @click="switchGoogleAccount">
                         {{ $t('form.switchGoogleAccount') }}
                     </CButton>
                 </CCardBody>
@@ -43,15 +50,19 @@
                 <CCard class="border-0 shadow p-4 mx-auto" style="border-radius: 20px; max-width: 520px;">
                     <CCardBody>
                         <div class="mb-4">
-                            <div class="success-icon mb-3 mx-auto" style="width: 64px; height: 64px; border-radius: 50%; background: #e6f4ea; display: flex; align-items: center; justify-content: center;">
+                            <div class="success-icon mb-3 mx-auto"
+                                style="width: 64px; height: 64px; border-radius: 50%; background: #e6f4ea; display: flex; align-items: center; justify-content: center;">
                                 <CIcon name="cil-check" size="xl" class="text-success" style="font-size: 2rem;" />
                             </div>
-                            <h3 class="font-weight-bold mb-2">{{ $t('form.submissionSuccessTitle') || (currentLocale === 'en' ? 'Submission Completed' : 'ส่งแบบสอบถามเรียบร้อยแล้ว') }}</h3>
+                            <h3 class="font-weight-bold mb-2">{{ $t('form.submissionSuccessTitle') || (currentLocale ===
+                                'en' ? 'Submission Completed' : 'ส่งแบบสอบถามเรียบร้อยแล้ว') }}</h3>
                             <p class="text-muted mb-3">{{ submissionSuccessText }}</p>
                             <div v-if="canEditFromSuccessModal" class="mt-3">
-                                <CButton color="outline-primary" style="border-radius: 8px; font-weight: 600;" @click="onEditSubmittedResponse">
+                                <CButton color="outline-primary" style="border-radius: 8px; font-weight: 600;"
+                                    @click="onEditSubmittedResponse">
                                     <CIcon name="cil-pencil" size="sm" class="mr-1" />
-                                    {{ $t('form.editResponse') || (currentLocale === 'en' ? 'Edit Response' : 'แก้ไขคำตอบ') }}
+                                    {{ $t('form.editResponse') || (currentLocale === 'en' ? 'Edit Response' :
+                                        'แก้ไขคำตอบ') }}
                                 </CButton>
                             </div>
                         </div>
@@ -60,7 +71,8 @@
             </div>
 
             <!-- Form Unavailable Card (Draft / Scheduled / Closed / Quota) -->
-            <div v-else-if="unavailableReason && !isPreviewMode && !isDuplicateMode" class="fillform-center text-center mt-5">
+            <div v-else-if="unavailableReason && !isPreviewMode && !isDuplicateMode"
+                class="fillform-center text-center mt-5">
                 <CCard class="border-0 shadow p-4 mx-auto" style="border-radius: 20px; max-width: 480px;">
                     <CCardBody>
                         <div class="mb-3">
@@ -69,10 +81,12 @@
                                 style="width: 60px; height: 60px;" />
                             <h4 class="font-weight-bold">{{ unavailableTitle }}</h4>
                             <p class="text-muted mb-2">{{ unavailableDescription }}</p>
-                            <p v-if="unavailableReason === 'scheduled' && scheduleOpenAtText" class="font-weight-bold text-dark mb-0">
+                            <p v-if="unavailableReason === 'scheduled' && scheduleOpenAtText"
+                                class="font-weight-bold text-dark mb-0">
                                 {{ scheduleOpenAtText }}
                             </p>
-                            <p v-if="unavailableReason === 'closed' && scheduleCloseAtText" class="small text-muted mb-0">
+                            <p v-if="unavailableReason === 'closed' && scheduleCloseAtText"
+                                class="small text-muted mb-0">
                                 {{ $t('form.formClosedEndAtLabel') }} {{ scheduleCloseAtText }}
                             </p>
                         </div>
@@ -106,9 +120,23 @@
             <template v-else>
                 <CRow class="fillform-layout-row align-items-start justify-content-center">
                     <CCol cols="12" lg="9" xl="8" class="fillform-main-col">
+                        <!-- Internal Form Fill Back Navigation -->
+                        <div v-if="!isPublicForm && !isPreviewMode" class="mb-3 d-flex align-items-center">
+                            <button type="button" class="back-link-btn" @click="goBack">
+                                <CIcon name="cil-arrow-left" size="sm" class="mr-2" />
+                                {{ $t('common.back') || (currentLocale === 'en' ? 'Back' : 'ย้อนกลับ') }}
+                            </button>
+                        </div>
+
                         <CCard class="mb-3 border header-card">
-                            <div v-if="isPreviewMode" class="preview-banner p-2 px-3 d-flex flex-wrap align-items-center justify-content-center text-white font-weight-bold" style="gap: 10px;">
-                                <span class="d-inline-flex align-items-center">
+                            <div v-if="isPreviewMode"
+                                class="preview-banner p-2 px-3 d-flex flex-wrap align-items-center justify-content-between text-white font-weight-bold"
+                                style="gap: 10px;">
+                                <button type="button" class="back-link-btn preview-back-btn" @click="goBack">
+                                    <CIcon name="cil-arrow-left" size="sm" class="mr-2" />
+                                    {{ $t('common.back') || (currentLocale === 'en' ? 'Back' : 'ย้อนกลับ') }}
+                                </button>
+                                <span class="d-inline-flex align-items-center mx-auto">
                                     <CIcon name="cil-eye" class="mr-2" />
                                     {{ $t('form.previewBanner') }}
                                 </span>
@@ -116,8 +144,10 @@
                                     class="preview-reset-btn py-0 px-2" @click="resetPreviewAnswers">
                                     {{ $t('form.previewReset') }}
                                 </CButton>
+                                <span v-else style="width: 70px;"></span>
                             </div>
-                            <div v-if="isDuplicateMode" class="preview-banner p-2 text-center text-white font-weight-bold">
+                            <div v-if="isDuplicateMode"
+                                class="preview-banner p-2 text-center text-white font-weight-bold">
                                 <CIcon name="cil-copy" class="mr-2" />
                                 {{ $t('form.duplicateBanner') }}
                             </div>
@@ -135,7 +165,9 @@
                                         {{ $t('form.signedInRespondentLabel') }}
                                         <strong class="text-dark">{{ user.email }}</strong>
                                     </span>
-                                    <button type="button" class="btn btn-link btn-sm p-0 font-weight-bold switch-account-btn" @click="switchGoogleAccount">
+                                    <button type="button"
+                                        class="btn btn-link btn-sm p-0 font-weight-bold switch-account-btn"
+                                        @click="switchGoogleAccount">
                                         {{ $t('form.switchGoogleAccount') }}
                                     </button>
                                 </div>
@@ -150,27 +182,33 @@
                                         <CIcon name="cil-info" size="sm" />
                                     </div>
                                     <div>
-                                        <h2 class="response-settings-card-title mb-0">{{ $t('form.responseSummary.beforeStartTitle') }}</h2>
-                                        <p class="response-settings-card-subtitle mb-0">{{ $t('form.responseSummary.subtitle') }}</p>
+                                        <h2 class="response-settings-card-title mb-0">{{
+                                            $t('form.responseSummary.beforeStartTitle') }}</h2>
+                                        <p class="response-settings-card-subtitle mb-0">{{
+                                            $t('form.responseSummary.subtitle') }}</p>
                                     </div>
                                 </div>
                             </div>
                             <CCardBody class="p-3 pt-3">
                                 <div class="response-rule-list">
-                                    <div v-for="rule in responseSettingItems" :key="rule.key" class="response-rule-item" :data-test="'before-start-rule-' + rule.key">
+                                    <div v-for="rule in responseSettingItems" :key="rule.key" class="response-rule-item"
+                                        :data-test="'before-start-rule-' + rule.key">
                                         <div class="rule-item-icon" :class="rule.iconClass">
                                             <CIcon :name="rule.icon" size="sm" class="rule-badge-icon" />
                                         </div>
                                         <div class="rule-item-content">
                                             <div class="rule-item-title">{{ rule.title }}</div>
-                                            <div v-if="rule.description" class="rule-item-desc">{{ rule.description }}</div>
+                                            <div v-if="rule.description" class="rule-item-desc">{{ rule.description }}
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="before-start-notes mt-3 pt-2 border-top">
                                     <ul class="response-note-list mb-0">
-                                        <li>{{ isPreviewMode ? $t('form.responseNote.previewAutoSave') : $t('form.responseNote.autoSave') }}</li>
-                                        <li>{{ isPreviewMode ? $t('form.responseNote.previewSkipTest') : $t('form.responseNote.submitRequired') }}</li>
+                                        <li>{{ isPreviewMode ? $t('form.responseNote.previewAutoSave') :
+                                            $t('form.responseNote.autoSave') }}</li>
+                                        <li>{{ isPreviewMode ? $t('form.responseNote.previewSkipTest') :
+                                            $t('form.responseNote.submitRequired') }}</li>
                                     </ul>
                                 </div>
                             </CCardBody>
@@ -187,195 +225,226 @@
                         </div>
 
                         <!-- Required Question Validation Summary Banner -->
-                        <div v-if="missingRequiredCount > 0" class="alert alert-danger shadow-sm d-flex align-items-center mb-3" style="border-radius: 12px;">
+                        <div v-if="missingRequiredCount > 0"
+                            class="alert alert-danger shadow-sm d-flex align-items-center mb-3"
+                            style="border-radius: 12px;">
                             <CIcon name="cil-warning" class="mr-2 flex-shrink-0" size="lg" />
                             <div>
-                                <strong>{{ currentLocale === 'en' ? 'Please complete all required questions before submitting' : 'กรุณาตอบคำถามที่จำเป็นให้ครบถ้วนก่อนส่งแบบสอบถาม' }}</strong>
-                                <span class="ml-1">({{ currentLocale === 'en' ? `Missing ${missingRequiredCount} required questions` : `ขาดอีก ${missingRequiredCount} ข้อ` }})</span>
+                                <strong>{{ currentLocale === 'en' ?
+                                    'Please complete all required questions before submitting' :
+                                    'กรุณาตอบคำถามที่จำเป็นให้ครบถ้วนก่อนส่งแบบสอบถาม'
+                                }}</strong>
+                                <span class="ml-1">({{ currentLocale === 'en' ? `Missing ${missingRequiredCount}
+                                    required questions` : `ขาดอีก ${missingRequiredCount} ข้อ` }})</span>
                             </div>
                         </div>
 
-                <!-- Question Cards -->
-                <transition-group name="fade-slide" tag="div">
-                    <div v-for="(question, index) in visibleQuestions" :key="convertIdToStr(question._id) || index"
-                        v-if="isQuestionVisible(question)" :id="'question-card-' + convertIdToStr(question._id)">
-                        <!-- Section Divider Tab -->
-                        <div v-if="isType(question, 'section')" class="section-divider-public my-4">
-                            <div class="section-divider-public-header d-flex align-items-center mb-2">
-                                <span class="section-divider-public-pill">
-                                    {{ $t('form.sectionLabel') }} {{ getSectionNumber(question, index) }}
-                                </span>
-                                <div class="section-divider-public-line flex-grow-1 ml-3"></div>
-                            </div>
-                            <h2 v-if="getLang(question.title)" class="section-display-title mb-1">
-                                {{ getLang(question.title) }}
-                            </h2>
-                            <p v-if="question.config && question.config.description && question.config.description.length && getLang(question.config.description)"
-                                class="section-display-desc mb-0">
-                                {{ getLang(question.config.description) }}
-                            </p>
-                        </div>
-
-                        <CCard v-else
-                            class="mb-3"
-                            :class="['question-card border', { 'card-error': hasError(question._id), 'followup-card': isFollowUp(question) }]">
-                            <CCardBody class="p-3 p-md-4">
-                                <div class="d-flex justify-content-between align-items-start mb-2">
-                                    <p v-if="!isType(question, 'section', 'title_description', 'image')"
-                                        :class="['question-index', { 'followup-number': isFollowUp(question) }]">
-                                        {{ $t('form.question') }} {{ getQuestionNumber(question, index) }}
+                        <!-- Question Cards -->
+                        <transition-group name="fade-slide" tag="div">
+                            <div v-for="(question, index) in visibleQuestions"
+                                :key="convertIdToStr(question._id) || index" v-if="isQuestionVisible(question)"
+                                :id="'question-card-' + convertIdToStr(question._id)">
+                                <!-- Section Divider Tab -->
+                                <div v-if="isType(question, 'section')" class="section-divider-public my-4">
+                                    <div class="section-divider-public-header d-flex align-items-center mb-2">
+                                        <span class="section-divider-public-pill">
+                                            {{ $t('form.sectionLabel') }} {{ getSectionNumber(question, index) }}
+                                        </span>
+                                        <div class="section-divider-public-line flex-grow-1 ml-3"></div>
+                                    </div>
+                                    <h2 v-if="getLang(question.title)" class="section-display-title mb-1">
+                                        {{ getLang(question.title) }}
+                                    </h2>
+                                    <p v-if="question.config && question.config.description && question.config.description.length && getLang(question.config.description)"
+                                        class="section-display-desc mb-0">
+                                        {{ getLang(question.config.description) }}
                                     </p>
-                                    <!-- Answered Badge -->
-                                    <span v-if="hasAnswer(question._id)" class="answered-badge">
-                                        <CIcon name="cil-check-circle" size="sm" class="mr-1" />
-                                        {{ $t('form.answered') || 'ตอบแล้ว' }}
-                                    </span>
                                 </div>
-                                <p v-if="!isType(question, 'section', 'title_description', 'image')" class="question-title mb-1">
-                                    {{ getLang(question.title) }}
-                                    <span v-if="question.isRequired" class="text-danger ml-1">*</span>
-                                </p>
-                                <p v-if="!isType(question, 'section', 'title_description', 'image') && question.description && question.description.length && getLang(question.description)"
-                                    class="text-muted small mb-3">
-                                    {{ getLang(question.description) }}
-                                </p>
 
-                            <!-- Free Text -->
-                            <CTextarea v-if="isType(question, 'free_text', 'short_answer', 'paragraph')"
-                                v-model="answers[convertIdToStr(question._id)]" :placeholder="$t('form.yourAnswer') || 'คำตอบของคุณ'" rows="3"
-                                class="mb-0" :disabled="isAlreadySubmitted"
-                                :lazy="false" :maxlength="getMaxTextLength(question)"
-                                @input="(val, e) => onTextAnswerInput(question, val, e)"
-                                @update:value="(val) => clampTextAnswer(question, val)"
-                                @change="(e) => { autoSave(true); scrollToNextQuestion(question); }"
-                                @blur="() => autoSave(true)" />
-
-                            <!-- Multiple Choice / Checkboxes -->
-                            <div v-else-if="isType(question, 'multiple_choice', 'checkbox')" class="options-container">
-                                <label v-for="(opt, oIdx) in (question.config && question.config.choices || [])"
-                                    :key="'opt-' + convertIdToStr(question._id) + '-' + getOptionKey(opt, oIdx)"
-                                    class="option-row">
-                                    <input
-                                        :type="(question.config && question.config.allowMultipleSelect) ? 'checkbox' : 'radio'"
-                                        :name="'q_' + convertIdToStr(question._id)" :value="getOptionKey(opt, oIdx)"
-                                        v-model="answers[convertIdToStr(question._id)]" class="option-input"
-                                        :disabled="isAlreadySubmitted"
-                                        @change="(e) => { clearError(question._id); autoSave(true); if (!(question.config && question.config.allowMultipleSelect)) { scrollToNextQuestion(question); } }" />
-                                    <span>{{ getOptionLabel(opt) }}</span>
-                                </label>
-                            </div>
-
-                            <!-- Rating -->
-                            <div v-else-if="isType(question, 'rating')">
-                                <div class="rating-scale-wrapper">
-                                    <div class="rating-container">
-                                        <button v-for="n in (question.config && question.config.maxRating || 5)" :key="n"
-                                            class="star-btn"
-                                            :class="{ 'star-active': answers[convertIdToStr(question._id)] >= n }"
-                                            @click="onRate(question, n)" type="button"
-                                            :disabled="isAlreadySubmitted">★</button>
-                                    </div>
-                                    <div class="rating-anchors d-flex justify-content-between align-items-center text-muted small mt-1 px-1">
-                                        <span>{{ currentLocale === 'en' ? '1 = Lowest' : '1 = น้อยที่สุด' }}</span>
-                                        <small v-if="answers[convertIdToStr(question._id)]" class="font-weight-bold text-dark rating-score-counter">
-                                            {{ answers[convertIdToStr(question._id)] }} / {{ question.config && question.config.maxRating || 5 }}
-                                        </small>
-                                        <span>{{ currentLocale === 'en' ? `${question.config && question.config.maxRating || 5} = Highest` : `${question.config && question.config.maxRating || 5} = มากที่สุด` }}</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- File Upload -->
-                            <div v-else-if="isType(question, 'file_upload')">
-                                <div class="d-flex flex-wrap" style="gap: 12px;">
-                                    <template v-for="n in (question.config && Number(question.config.maxFiles) || 1)">
-                                        <div class="file-upload-slot"
-                                            :class="{ 'has-file': getAnswerAsArray(question._id)[n - 1] }"
-                                            @click="!isAlreadySubmitted && triggerUpload(question._id)">
-
-                                            <template v-if="getAnswerAsArray(question._id)[n - 1]">
-                                                <div
-                                                    class="file-slot-preview w-100 h-100 d-flex flex-column align-items-center justify-content-center position-relative">
-
-                                                    <div class="remove-btn bg-danger rounded-circle text-white d-flex align-items-center justify-content-center shadow-sm"
-                                                        style="width: 22px; height: 22px; position: absolute; top: 6px; right: 6px; cursor: pointer; z-index: 2;"
-                                                        @click.stop="removeFile(question._id, n - 1)">
-                                                        <span
-                                                            style="font-size: 14px; font-weight: bold; line-height: 1;">&times;</span>
-                                                    </div>
-                                                    <template
-                                                        v-if="isPreviewableImage(getAnswerAsArray(question._id)[n - 1])">
-                                                        <img :src="resolveAnswerFileUrl(getAnswerAsArray(question._id)[n - 1])"
-                                                            class="slot-image" />
-                                                    </template>
-                                                    <template
-                                                        v-else-if="isPreviewablePdf(getAnswerAsArray(question._id)[n - 1])">
-                                                        <CIcon name="cil-description" height="40"
-                                                            class="text-danger mb-1" />
-                                                        <span class="small text-truncate w-100 px-2 text-center">{{
-                                                            getAnswerFileName(getAnswerAsArray(question._id)[n - 1])
-                                                            }}</span>
-                                                    </template>
-                                                    <template v-else>
-                                                        <CIcon name="cil-paperclip" height="40"
-                                                            class="text-primary mb-1" />
-                                                        <span class="small text-truncate w-100 px-2 text-center">{{
-                                                            getAnswerFileName(getAnswerAsArray(question._id)[n - 1])
-                                                            }}</span>
-                                                    </template>
-                                                </div>
-                                            </template>
-
-                                            <template v-else>
-                                                <div
-                                                    class="file-slot-empty d-flex flex-column align-items-center justify-content-center h-100">
-                                                    <CIcon name="cil-cloud-upload" height="32"
-                                                        class="text-muted mb-2" />
-                                                    <span class="small text-muted font-weight-bold">{{ $t('common.upload') || (currentLocale === 'en' ? 'Upload' : 'อัปโหลดไฟล์') }}</span>
-                                                </div>
-                                            </template>
+                                <CCard v-else class="mb-3"
+                                    :class="['question-card border', { 'card-error': hasError(question._id), 'followup-card': isFollowUp(question) }]">
+                                    <CCardBody class="p-3 p-md-4">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <p v-if="!isType(question, 'section', 'title_description', 'image')"
+                                                :class="['question-index', { 'followup-number': isFollowUp(question) }]">
+                                                {{ $t('form.question') }} {{ getQuestionNumber(question, index) }}
+                                            </p>
+                                            <!-- Answered Badge -->
+                                            <span v-if="hasAnswer(question._id)" class="answered-badge">
+                                                <CIcon name="cil-check-circle" size="sm" class="mr-1" />
+                                                {{ $t('form.answered') || 'ตอบแล้ว' }}
+                                            </span>
                                         </div>
-                                    </template>
-                                </div>
+                                        <p v-if="!isType(question, 'section', 'title_description', 'image')"
+                                            class="question-title mb-1">
+                                            {{ getLang(question.title) }}
+                                            <span v-if="question.isRequired" class="text-danger ml-1">*</span>
+                                        </p>
+                                        <p v-if="!isType(question, 'section', 'title_description', 'image') && question.description && question.description.length && getLang(question.description)"
+                                            class="text-muted small mb-3">
+                                            {{ getLang(question.description) }}
+                                        </p>
 
-                                <input :ref="'fileInput-' + question._id" type="file"
-                                    :multiple="(question.config && Number(question.config.maxFiles) > 1)"
-                                    :accept="getAcceptString(question)" class="d-none"
-                                    :disabled="isAlreadySubmitted"
-                                    @change="e => { handleFileChange(question._id, e.target.files, question); clearError(question._id); autoSave(true); }" />
+                                        <!-- Free Text -->
+                                        <CTextarea v-if="isType(question, 'free_text', 'short_answer', 'paragraph')"
+                                            v-model="answers[convertIdToStr(question._id)]"
+                                            :placeholder="$t('form.yourAnswer') || 'คำตอบของคุณ'" rows="3" class="mb-0"
+                                            :disabled="isAlreadySubmitted" :lazy="false"
+                                            :maxlength="getMaxTextLength(question)"
+                                            @input="(val, e) => onTextAnswerInput(question, val, e)"
+                                            @update:value="(val) => clampTextAnswer(question, val)"
+                                            @change="(e) => { autoSave(true); scrollToNextQuestion(question); }"
+                                            @blur="() => autoSave(true)" />
+
+                                        <!-- Multiple Choice / Checkboxes -->
+                                        <div v-else-if="isType(question, 'multiple_choice', 'checkbox')"
+                                            class="options-container">
+                                            <label
+                                                v-for="(opt, oIdx) in (question.config && question.config.choices || [])"
+                                                :key="'opt-' + convertIdToStr(question._id) + '-' + getOptionKey(opt, oIdx)"
+                                                class="option-row">
+                                                <input
+                                                    :type="(question.config && question.config.allowMultipleSelect) ? 'checkbox' : 'radio'"
+                                                    :name="'q_' + convertIdToStr(question._id)"
+                                                    :value="getOptionKey(opt, oIdx)"
+                                                    v-model="answers[convertIdToStr(question._id)]" class="option-input"
+                                                    :disabled="isAlreadySubmitted"
+                                                    @change="(e) => { clearError(question._id); autoSave(true); if (!(question.config && question.config.allowMultipleSelect)) { scrollToNextQuestion(question); } }" />
+                                                <span>{{ getOptionLabel(opt) }}</span>
+                                            </label>
+                                        </div>
+
+                                        <!-- Rating -->
+                                        <div v-else-if="isType(question, 'rating')">
+                                            <div class="rating-scale-wrapper">
+                                                <div class="rating-container">
+                                                    <button
+                                                        v-for="n in (question.config && question.config.maxRating || 5)"
+                                                        :key="n" class="star-btn"
+                                                        :class="{ 'star-active': answers[convertIdToStr(question._id)] >= n }"
+                                                        @click="onRate(question, n)" type="button"
+                                                        :disabled="isAlreadySubmitted">★</button>
+                                                </div>
+                                                <div
+                                                    class="rating-anchors d-flex justify-content-between align-items-center text-muted small mt-1 px-1">
+                                                    <span>{{ currentLocale === 'en' ? '1 = Lowest' : '1 = น้อยที่สุด'
+                                                        }}</span>
+                                                    <small v-if="answers[convertIdToStr(question._id)]"
+                                                        class="font-weight-bold text-dark rating-score-counter">
+                                                        {{ answers[convertIdToStr(question._id)] }} / {{ question.config
+                                                            && question.config.maxRating || 5 }}
+                                                    </small>
+                                                    <span>{{ currentLocale === 'en' ? `${question.config &&
+                                                        question.config.maxRating || 5} = Highest` : `${question.config
+                                                        && question.config.maxRating || 5} = มากที่สุด` }}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- File Upload -->
+                                        <div v-else-if="isType(question, 'file_upload')">
+                                            <div class="d-flex flex-wrap" style="gap: 12px;">
+                                                <template
+                                                    v-for="n in (question.config && Number(question.config.maxFiles) || 1)">
+                                                    <div class="file-upload-slot"
+                                                        :class="{ 'has-file': getAnswerAsArray(question._id)[n - 1] }"
+                                                        @click="!isAlreadySubmitted && triggerUpload(question._id)">
+
+                                                        <template v-if="getAnswerAsArray(question._id)[n - 1]">
+                                                            <div
+                                                                class="file-slot-preview w-100 h-100 d-flex flex-column align-items-center justify-content-center position-relative">
+
+                                                                <div class="remove-btn bg-danger rounded-circle text-white d-flex align-items-center justify-content-center shadow-sm"
+                                                                    style="width: 22px; height: 22px; position: absolute; top: 6px; right: 6px; cursor: pointer; z-index: 2;"
+                                                                    @click.stop="removeFile(question._id, n - 1)">
+                                                                    <span
+                                                                        style="font-size: 14px; font-weight: bold; line-height: 1;">&times;</span>
+                                                                </div>
+                                                                <template
+                                                                    v-if="isPreviewableImage(getAnswerAsArray(question._id)[n - 1])">
+                                                                    <img :src="resolveAnswerFileUrl(getAnswerAsArray(question._id)[n - 1])"
+                                                                        class="slot-image" />
+                                                                </template>
+                                                                <template
+                                                                    v-else-if="isPreviewablePdf(getAnswerAsArray(question._id)[n - 1])">
+                                                                    <CIcon name="cil-description" height="40"
+                                                                        class="text-danger mb-1" />
+                                                                    <span
+                                                                        class="small text-truncate w-100 px-2 text-center">{{
+                                                                            getAnswerFileName(getAnswerAsArray(question._id)[n
+                                                                                - 1])
+                                                                        }}</span>
+                                                                </template>
+                                                                <template v-else>
+                                                                    <CIcon name="cil-paperclip" height="40"
+                                                                        class="text-primary mb-1" />
+                                                                    <span
+                                                                        class="small text-truncate w-100 px-2 text-center">{{
+                                                                            getAnswerFileName(getAnswerAsArray(question._id)[n
+                                                                                - 1])
+                                                                        }}</span>
+                                                                </template>
+                                                            </div>
+                                                        </template>
+
+                                                        <template v-else>
+                                                            <div
+                                                                class="file-slot-empty d-flex flex-column align-items-center justify-content-center h-100">
+                                                                <CIcon name="cil-cloud-upload" height="32"
+                                                                    class="text-muted mb-2" />
+                                                                <span class="small text-muted font-weight-bold">{{
+                                                                    $t('common.upload') || (currentLocale === 'en' ?
+                                                                        'Upload' : 'อัปโหลดไฟล์') }}</span>
+                                                            </div>
+                                                        </template>
+                                                    </div>
+                                                </template>
+                                            </div>
+
+                                            <input :ref="'fileInput-' + question._id" type="file"
+                                                :multiple="(question.config && Number(question.config.maxFiles) > 1)"
+                                                :accept="getAcceptString(question)" class="d-none"
+                                                :disabled="isAlreadySubmitted"
+                                                @change="e => { handleFileChange(question._id, e.target.files, question); clearError(question._id); autoSave(true); }" />
+                                        </div>
+
+                                        <!-- Title & Description -->
+                                        <div v-else-if="isType(question, 'title_description')">
+                                            <h2 class="section-display-title">{{ getLang(question.title) }}</h2>
+                                            <p v-if="question.config && question.config.description && question.config.description.length"
+                                                class="section-display-desc mb-0">{{
+                                                    getLang(question.config.description) }}</p>
+                                        </div>
+
+                                        <!-- Image -->
+                                        <div v-else-if="isType(question, 'image')">
+                                            <img v-if="question.config && question.config.image"
+                                                :src="resolveImageUrl(question.config.image)"
+                                                class="question-full-image" alt="" />
+                                            <div v-else class="image-question-placeholder">
+                                                <CIcon name="cil-image-1" :height="40" class="mb-2" />
+                                            </div>
+                                        </div>
+
+                                        <!-- Fallback -->
+                                        <CInput v-else v-model="answers[question._id]"
+                                            :placeholder="$t('form.yourAnswer')" class="mb-0" @input="() => autoSave()"
+                                            @change="() => autoSave(true)" @blur="() => autoSave(true)" />
+
+                                        <!-- Inline Required Error Indicator -->
+                                        <div v-if="hasError(question._id)"
+                                            class="required-error-feedback text-danger mt-2 font-weight-bold d-flex align-items-center">
+                                            <CIcon name="cil-warning" size="sm" class="mr-1 text-danger" />
+                                            <span>{{ $t('form.fieldRequired') || (currentLocale === 'en' ?
+                                                'This question is required' :
+                                                'กรุณาตอบคำถามนี้')
+                                            }}</span>
+                                        </div>
+
+                                    </CCardBody>
+                                </CCard>
                             </div>
-
-                            <!-- Title & Description -->
-                            <div v-else-if="isType(question, 'title_description')">
-                                <h2 class="section-display-title">{{ getLang(question.title) }}</h2>
-                                <p v-if="question.config && question.config.description && question.config.description.length"
-                                    class="section-display-desc mb-0">{{ getLang(question.config.description) }}</p>
-                            </div>
-
-                            <!-- Image -->
-                            <div v-else-if="isType(question, 'image')">
-                                <img v-if="question.config && question.config.image"
-                                    :src="resolveImageUrl(question.config.image)" class="question-full-image" alt="" />
-                                <div v-else class="image-question-placeholder">
-                                    <CIcon name="cil-image-1" :height="40" class="mb-2" />
-                                </div>
-                            </div>
-
-                            <!-- Fallback -->
-                            <CInput v-else v-model="answers[question._id]" :placeholder="$t('form.yourAnswer')"
-                                class="mb-0" @input="() => autoSave()" @change="() => autoSave(true)"
-                                @blur="() => autoSave(true)" />
-
-                            <!-- Inline Required Error Indicator -->
-                            <div v-if="hasError(question._id)" class="required-error-feedback text-danger mt-2 font-weight-bold d-flex align-items-center">
-                                <CIcon name="cil-warning" size="sm" class="mr-1 text-danger" />
-                                <span>{{ $t('form.fieldRequired') || (currentLocale === 'en' ? 'This question is required' : 'กรุณาตอบคำถามนี้') }}</span>
-                            </div>
-
-                        </CCardBody>
-                    </CCard>
-                    </div>
-                </transition-group>
+                        </transition-group>
 
                         <!-- Submit / Duplicate Button -->
                         <div v-if="!isAlreadySubmitted && visibleQuestions && visibleQuestions.length > 0"
@@ -383,7 +452,9 @@
                             <CButton v-if="!isDuplicateMode" color="primary" @click="submitForm" :disabled="submitting"
                                 class="px-5 submit-action-btn">
                                 <CSpinner v-if="submitting" size="sm" class="mr-1" />
-                                {{ submitting ? $t('common.submitting') : (isPreviewMode ? $t('form.previewTestSubmit') : (isEditingSubmitted ? $t('form.updateResponse') : $t('form.submit'))) }}
+                                {{ submitting ? $t('common.submitting') : (isPreviewMode ? $t('form.previewTestSubmit')
+                                    : (isEditingSubmitted ?
+                                        $t('form.updateResponse') : $t('form.submit'))) }}
                             </CButton>
                             <CButton v-else color="info" @click="duplicateForm" :disabled="submitting"
                                 class="px-5 text-white font-weight-bold submit-action-btn">
@@ -412,8 +483,8 @@
                         <p class="success-message">{{ modalMessage }}</p>
 
                         <div class="success-actions">
-                            <CButton v-if="canEditFromSuccessModal" color="outline-secondary" class="mr-2 font-weight-bold"
-                                @click="onEditSubmittedResponse">
+                            <CButton v-if="canEditFromSuccessModal" color="outline-secondary"
+                                class="mr-2 font-weight-bold" @click="onEditSubmittedResponse">
                                 <CIcon name="cil-pencil" size="sm" class="mr-1" />
                                 {{ $t('form.editResponse') }}
                             </CButton>
@@ -1363,10 +1434,10 @@ export default {
             this.$i18n.locale = lang;
             try {
                 localStorage.setItem('lang', lang);
-            } catch (e) {}
+            } catch (e) { }
             try {
                 this.$store.commit('Setting/lang', lang);
-            } catch (e) {}
+            } catch (e) { }
         },
         isFollowUp(question) {
             if (!question || !question._id) return false;
@@ -1531,11 +1602,15 @@ export default {
                 }
                 this.syncUploadedFileAnswers(savedDoc, sentFilesSnapshot);
 
-                const customConfirm = String(this.form?.settings?.confirmMessage || '').trim();
+                const rawConfirm = String(this.form?.settings?.confirmMessage || '').trim();
+                const defaultConfirmEn = 'Thank you for completing this survey. Your response has been recorded.';
+                const defaultConfirmTh = 'ระบบได้บันทึกคำตอบของท่านเรียบร้อยแล้ว ขอขอบคุณสำหรับการสละเวลาตอบแบบสอบถาม';
+                const isCustomConfirm = Boolean(rawConfirm && rawConfirm !== defaultConfirmEn && rawConfirm !== defaultConfirmTh);
+
                 this.modalTitle = this.$t('common.success');
                 this.modalMessage = wasEditingSubmitted
                     ? this.$t('form.updateSuccessMessage')
-                    : (customConfirm || this.$t('form.successMessage'));
+                    : (isCustomConfirm ? rawConfirm : this.$t('form.successMessage'));
                 this.modalType = 'success';
                 this.showModal = true;
             } catch (err) {
@@ -1670,6 +1745,13 @@ export default {
                     }
                 }
             }, 300);
+        },
+        goBack() {
+            if (window.history.length > 1) {
+                this.$router.back();
+            } else {
+                this.$router.push('/forms');
+            }
         }
     },
     computed: {
@@ -1678,8 +1760,12 @@ export default {
             return (this.$i18n && this.$i18n.locale) || 'th';
         },
         submissionSuccessText() {
-            const customConfirm = String(this.form?.settings?.confirmMessage || '').trim();
-            if (customConfirm) return customConfirm;
+            const rawConfirm = String(this.form?.settings?.confirmMessage || '').trim();
+            const defaultConfirmEn = 'Thank you for completing this survey. Your response has been recorded.';
+            const defaultConfirmTh = 'ระบบได้บันทึกคำตอบของท่านเรียบร้อยแล้ว ขอขอบคุณสำหรับการสละเวลาตอบแบบสอบถาม';
+            const isCustomConfirm = Boolean(rawConfirm && rawConfirm !== defaultConfirmEn && rawConfirm !== defaultConfirmTh);
+
+            if (isCustomConfirm) return rawConfirm;
             return this.currentLocale === 'en'
                 ? 'Thank you for your response. Your submission has been recorded successfully.'
                 : 'ขอบคุณสำหรับการตอบแบบสอบถาม ระบบได้บันทึกคำตอบของคุณเรียบร้อยแล้ว';
@@ -2644,5 +2730,38 @@ export default {
 
 .required-error-feedback {
     font-size: 0.875rem;
+}
+
+.back-link-btn {
+    display: inline-flex;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 7px 14px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.back-link-btn:hover {
+    border-color: #8c1515;
+    color: #8c1515;
+    background: #fffafa;
+}
+
+/* Override inside preview banner (dark gradient background) */
+.preview-banner .back-link-btn {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.5);
+    color: #ffffff;
+}
+
+.preview-banner .back-link-btn:hover {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: #8c1515;
+    color: #8c1515;
 }
 </style>

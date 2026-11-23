@@ -56,7 +56,7 @@
                                                 style="font-size: 0.8125rem;">
                                                 <CIcon name="cil-image1" class="mr-1 text-muted" style="width: 14px" />
                                                 <span class="text-truncate" style="max-width: 140px">{{ getFileName(val)
-                                                    }}</span>
+                                                }}</span>
                                             </div>
                                         </a>
                                         <div v-else :key="i"
@@ -64,7 +64,7 @@
                                             style="font-size: 0.8125rem;">
                                             <CIcon name="cil-image1" class="mr-1 text-muted" style="width: 14px" />
                                             <span class="text-truncate" style="max-width: 140px">{{ getFileName(val)
-                                                }}</span>
+                                            }}</span>
                                         </div>
                                     </template>
                                     <!-- File in Array -->
@@ -75,14 +75,14 @@
                                             style="font-size: 0.8125rem;">
                                             <CIcon name="cil-paperclip" class="mr-1 text-primary" style="width: 14px" />
                                             <span class="text-truncate" style="max-width: 140px">{{ getFileName(val)
-                                                }}</span>
+                                            }}</span>
                                         </a>
                                         <div v-else :key="i"
                                             class="file-response-link p-1 d-inline-flex align-items-center bg-light rounded shadow-sm"
                                             style="font-size: 0.8125rem;">
                                             <CIcon name="cil-paperclip" class="mr-1 text-primary" style="width: 14px" />
                                             <span class="text-truncate" style="max-width: 140px">{{ getFileName(val)
-                                                }}</span>
+                                            }}</span>
                                         </div>
                                     </template>
                                     <!-- Standard Pill -->
@@ -110,8 +110,8 @@
 
                         <!-- Image Preview -->
                         <template v-else-if="isImagePath(item.response)">
-                            <a v-if="hasFileUrl(item.response)" :href="resolveFileUrl(item.response)" target="_blank" rel="noopener noreferrer"
-                                class="file-response-link">
+                            <a v-if="hasFileUrl(item.response)" :href="resolveFileUrl(item.response)" target="_blank"
+                                rel="noopener noreferrer" class="file-response-link">
                                 <img v-if="!imgErrors[item.response]" :src="resolveFileUrl(item.response)"
                                     class="answer-image-preview" loading="lazy"
                                     @error="$set(imgErrors, item.response, true)" />
@@ -130,12 +130,14 @@
 
                         <!-- File / Link -->
                         <template v-else-if="isFilePath(item.response, item.question)">
-                            <a v-if="hasFileUrl(item.response)" :href="resolveFileUrl(item.response)" target="_blank" rel="noopener noreferrer"
+                            <a v-if="hasFileUrl(item.response)" :href="resolveFileUrl(item.response)" target="_blank"
+                                rel="noopener noreferrer"
                                 class="file-response-link bg-light p-2 rounded shadow-sm d-flex align-items-center">
                                 <CIcon name="cil-paperclip" class="mr-2 text-primary" />
                                 <span class="small">{{ getFileName(item.response) }}</span>
                             </a>
-                            <div v-else class="file-response-link bg-light p-2 rounded shadow-sm d-flex align-items-center">
+                            <div v-else
+                                class="file-response-link bg-light p-2 rounded shadow-sm d-flex align-items-center">
                                 <CIcon name="cil-paperclip" class="mr-2 text-primary" />
                                 <span class="small">{{ getFileName(item.response) }}</span>
                             </div>
@@ -153,16 +155,9 @@
 
         </CDataTable>
 
-        <Pagination
-            v-if="(answers || []).length > 0"
-            class="p-3 border-top"
-            :activePage.sync="activePage"
-            :pages="totalPages"
-            :showPerPage="true"
-            :itemsPerPage.sync="perPage"
-            :totalItems="(answers || []).length"
-            noMargin
-        />
+        <Pagination v-if="(answers || []).length > 0" class="p-3 border-top" :activePage.sync="activePage"
+            :pages="totalPages" :showPerPage="true" :itemsPerPage.sync="perPage" :totalItems="(answers || []).length"
+            noMargin />
     </div>
 </template>
 

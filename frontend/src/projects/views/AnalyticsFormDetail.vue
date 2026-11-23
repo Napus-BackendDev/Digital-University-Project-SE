@@ -1,11 +1,7 @@
 <template>
     <div :data-form-report-ready="!isLoading ? 'true' : 'false'">
         <div class="d-flex flex-wrap align-items-center justify-content-between mb-3" style="gap: 10px;">
-            <button
-                type="button"
-                class="back-link-btn"
-                @click="goBackToList"
-            >
+            <button type="button" class="back-link-btn" @click="goBackToList">
                 <CIcon name="cil-arrow-left" size="sm" class="mr-2" />
                 {{ $t('analytics.backToForms') }}
             </button>
@@ -27,12 +23,8 @@
         </div>
 
         <div v-else-if="!targetForm" class="analytics-state-card py-5">
-            <EmptyState
-                borderless
-                icon="cil-warning"
-                :title="$t('analytics.formNotFoundTitle')"
-                :description="$t('analytics.formNotFoundDesc')"
-            >
+            <EmptyState borderless icon="cil-warning" :title="$t('analytics.formNotFoundTitle')"
+                :description="$t('analytics.formNotFoundDesc')">
                 <template #actions>
                     <CButton color="light" class="font-weight-bold" @click="goBackToList">
                         <CIcon name="cil-arrow-left" size="sm" class="mr-1" />
@@ -49,25 +41,13 @@
                         <template #actions>
                             <div class="d-flex align-items-center flex-wrap detail-actions" style="gap: 10px;">
                                 <div class="analytics-segmented-control">
-                                    <button
-                                        type="button"
-                                        class="segmented-btn"
-                                        :class="{ active: timeRange === 'all' }"
+                                    <button type="button" class="segmented-btn" :class="{ active: timeRange === 'all' }"
                                         @click="setTimeRange('all')">{{ $t('table.quickDate.all') }}</button>
-                                    <button
-                                        type="button"
-                                        class="segmented-btn"
-                                        :class="{ active: timeRange === '1d' }"
+                                    <button type="button" class="segmented-btn" :class="{ active: timeRange === '1d' }"
                                         @click="setTimeRange('1d')">{{ $t('table.quickDate.today') }}</button>
-                                    <button
-                                        type="button"
-                                        class="segmented-btn"
-                                        :class="{ active: timeRange === '7d' }"
+                                    <button type="button" class="segmented-btn" :class="{ active: timeRange === '7d' }"
                                         @click="setTimeRange('7d')">{{ $t('table.quickDate.last7Days') }}</button>
-                                    <button
-                                        type="button"
-                                        class="segmented-btn"
-                                        :class="{ active: timeRange === '30d' }"
+                                    <button type="button" class="segmented-btn" :class="{ active: timeRange === '30d' }"
                                         @click="setTimeRange('30d')">{{ $t('table.quickDate.last30Days') }}</button>
                                 </div>
 
@@ -75,7 +55,8 @@
                                     <template #toggler>
                                         <CButton class="btn-export-analytics" :disabled="isExporting">
                                             <CIcon name="cil-data-transfer-down" size="sm" class="mr-2" />
-                                            {{ isExporting ? $t('analytics.exportingReport') : $t('analytics.exportForm') }}
+                                            {{ isExporting ? $t('analytics.exportingReport') :
+                                                $t('analytics.exportForm') }}
                                             <CIcon name="cil-chevron-bottom" size="sm" class="ml-1" />
                                         </CButton>
                                     </template>
@@ -84,7 +65,8 @@
                                         {{ $t('analytics.exportFormExcel') }}
                                     </CDropdownItem>
                                     <CDropdownItem @click="copyFormApiUrl" :disabled="isExporting">
-                                        <CIcon :name="apiCopied ? 'cil-check-alt' : 'cil-code'" size="sm" class="mr-2 text-info" />
+                                        <CIcon :name="apiCopied ? 'cil-check-alt' : 'cil-code'" size="sm"
+                                            class="mr-2 text-info" />
                                         {{ apiCopied ? $t('analytics.apiCopied') : $t('analytics.exportFormJson') }}
                                     </CDropdownItem>
                                 </CDropdown>
@@ -103,10 +85,7 @@
                         <span v-if="mergedSummary.totalTargeted > 0" class="kpi-target">
                             / {{ mergedSummary.totalTargeted }}
                         </span>
-                        <span
-                            v-if="mergedSummary.overallResponseRate !== null"
-                            class="kpi-rate-badge"
-                        >
+                        <span v-if="mergedSummary.overallResponseRate !== null" class="kpi-rate-badge">
                             {{ mergedSummary.overallResponseRate }}%
                         </span>
                     </div>
@@ -126,7 +105,8 @@
                         <span class="kpi-value">{{ mergedSummary.overallCompletionRate }}%</span>
                     </div>
                     <div class="kpi-subtext">
-                        {{ $t('table.completed') }} {{ mergedSummary.totalCompleted }} · {{ $t('table.ongoing') }} {{ mergedSummary.totalOngoing }}
+                        {{ $t('table.completed') }} {{ mergedSummary.totalCompleted }} · {{ $t('table.ongoing') }} {{
+                            mergedSummary.totalOngoing }}
                     </div>
                 </div>
 
@@ -137,7 +117,8 @@
                         <span class="kpi-target">/ {{ mergedSummary.guestResponses }}</span>
                     </div>
                     <div class="kpi-subtext">
-                        {{ $t('analytics.signedInUsers') }} {{ mergedSummary.signedInResponses }} · {{ $t('analytics.guestAnonymous') }} {{ mergedSummary.guestResponses }}
+                        {{ $t('analytics.signedInUsers') }} {{ mergedSummary.signedInResponses }} · {{
+                            $t('analytics.guestAnonymous') }} {{ mergedSummary.guestResponses }}
                     </div>
                 </div>
 
@@ -156,36 +137,22 @@
 
             <!-- Respondent Tracker (Top of Report) -->
             <div class="mb-4">
-                <FormReportDetails
-                    mode="respondents"
-                    :loading="detailLoading"
-                    :summaryRow="formRow"
-                    :detailPayload="detailPayload"
-                />
+                <FormReportDetails mode="respondents" :loading="detailLoading" :summaryRow="formRow"
+                    :detailPayload="detailPayload" />
             </div>
 
             <!-- Single-Form Submission Trend -->
             <div class="mb-4">
-                <SubmissionTrendChart
-                    :timeRange="timeRange"
-                    :trendData="singleDashboard.trend"
-                />
+                <SubmissionTrendChart :timeRange="timeRange" :trendData="singleDashboard.trend" />
             </div>
 
             <!-- Single-Form Org / Role Breakdown & Channel Mix -->
-            <AnalyticsBreakdownCharts
-                :breakdown="singleDashboard.breakdown"
-                :summary="mergedSummary"
-                :showRating="hasRatingQuestions"
-            />
+            <AnalyticsBreakdownCharts :breakdown="singleDashboard.breakdown" :summary="mergedSummary"
+                :showRating="hasRatingQuestions" />
 
             <!-- Inline Question Highlights -->
-            <FormReportDetails
-                mode="questions"
-                :loading="detailLoading"
-                :summaryRow="formRow"
-                :detailPayload="detailPayload"
-            />
+            <FormReportDetails mode="questions" :loading="detailLoading" :summaryRow="formRow"
+                :detailPayload="detailPayload" />
         </template>
     </div>
 </template>
@@ -448,14 +415,14 @@ export default {
                 const query = { ...this.$route.query };
                 if (nextRange === 'all') delete query.timeRange;
                 else query.timeRange = nextRange;
-                this.$router.replace({ query }).catch(() => {});
+                this.$router.replace({ query }).catch(() => { });
             }
             if (this.hasAccess) {
                 this.loadFormDetail();
             }
         },
         goBackToList() {
-            this.$router.push({ name: 'ManageForms' });
+            this.$router.back();
         },
         async exportFormExcel() {
             if (!this.resolvedFormId || this.isExporting) return;
@@ -522,9 +489,20 @@ export default {
     font-weight: 700;
 }
 
-.status-pill--active { background: #ecfdf5; color: #047857; }
-.status-pill--pending { background: #fffbeb; color: #b45309; }
-.status-pill--closed { background: #fef2f2; color: #b91c1c; }
+.status-pill--active {
+    background: #ecfdf5;
+    color: #047857;
+}
+
+.status-pill--pending {
+    background: #fffbeb;
+    color: #b45309;
+}
+
+.status-pill--closed {
+    background: #fef2f2;
+    color: #b91c1c;
+}
 
 .meta-pill {
     display: inline-flex;
@@ -682,6 +660,7 @@ export default {
 }
 
 @media (max-width: 991.98px) {
+
     .kpi-grid--3,
     .kpi-grid--4 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -718,6 +697,7 @@ export default {
 }
 
 @media (max-width: 575.98px) {
+
     .kpi-grid--3,
     .kpi-grid--4 {
         grid-template-columns: 1fr;
